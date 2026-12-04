@@ -1,7 +1,9 @@
 <x-mail::message>
+@include('emails.partials.event-cover')
+
 # Un événement a été créé pour vous
 
-**{{ $admin->name }}** (administrateur) a créé un événement pour vous sur {{ config('app.name') }}.
+**{{ $admin->name }}** (administrateur) a créé un événement pour vous sur {{ config('mail.brand_name', 'Party Planner') }}.
 
 ## Détails de l'événement
 
@@ -23,7 +25,7 @@ Accéder à l'événement
 Si vous ne connaissez pas {{ $admin->name }} ou n'avez pas sollicité cet événement, vous pouvez ignorer cet email.
 
 Cordialement,<br>
-L'équipe {{ config('app.name') }}
+L'équipe {{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur :

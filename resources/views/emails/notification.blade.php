@@ -22,7 +22,7 @@ Voir les détails
 </x-mail::button>
 
 Cordialement,<br>
-L'équipe {{ config('app.name') }}
+L'équipe {{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 Vous recevez cet email car vous avez activé les notifications par email. Vous pouvez modifier vos préférences dans les [paramètres de notification]({{ route('notifications.settings') }}).

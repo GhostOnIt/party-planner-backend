@@ -26,7 +26,7 @@ Nous avons bien reçu votre paiement. Merci pour votre confiance !
 Vous pouvez consulter votre historique de paiements dans votre espace personnel.
 
 Cordialement,<br>
-L'équipe {{ config('app.name') }}
+L'équipe {{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 En cas de question, n'hésitez pas à nous contacter. Référence de transaction : {{ $payment->transaction_reference }}

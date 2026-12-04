@@ -1,4 +1,6 @@
 <x-mail::message>
+@include('emails.partials.event-cover')
+
 # Changement de statut - {{ $event->title }}
 
 Bonjour **{{ $guest->name }}**,
@@ -48,7 +50,7 @@ Voir l'invitation
 Pour toute question, contactez l'organisateur.
 
 Merci,<br>
-{{ config('app.name') }}
+{{ config('mail.brand_name', 'Party Planner') }}
 
 @if($invitationUrl)
 <x-mail::subcopy>

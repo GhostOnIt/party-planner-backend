@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Support\EventCoverImage;
 use App\Models\Guest;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -46,6 +47,7 @@ class PhotoUploadMail extends Mailable
             with: [
                 'guest' => $this->guest,
                 'event' => $event,
+                'eventCoverEmbedded' => EventCoverImage::forEvent($event),
                 'uploadUrl' => $uploadUrl,
             ],
         );

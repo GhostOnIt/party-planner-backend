@@ -34,12 +34,12 @@ class VerifyEmailNotification extends Notification implements ShouldQueue
         return (new MailMessage)
             ->subject('Vérifiez votre adresse email')
             ->greeting('Bonjour ' . $notifiable->name . ' !')
-            ->line('Merci de vous être inscrit sur ' . config('app.name') . '.')
+            ->line('Merci de vous être inscrit sur ' . config('mail.brand_name', 'Party Planner') . '.')
             ->line('Veuillez cliquer sur le bouton ci-dessous pour vérifier votre adresse email.')
             ->action('Vérifier mon email', $verificationUrl)
             ->line('Ce lien expirera dans 60 minutes.')
             ->line('Si vous n\'avez pas créé de compte, aucune action n\'est requise.')
-            ->salutation('Cordialement, L\'équipe ' . config('app.name'));
+            ->salutation('Cordialement, L\'équipe ' . config('mail.brand_name', 'Party Planner'));
     }
 
     /**

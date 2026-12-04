@@ -41,7 +41,7 @@ Répondre maintenant
 Si vous avez des questions, n'hésitez pas à contacter l'organisateur.
 
 Merci,<br>
-{{ config('app.name') }}
+{{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 Si vous ne parvenez pas à cliquer sur le bouton, copiez et collez l'URL suivante dans votre navigateur : [{{ $invitationUrl }}]({{ $invitationUrl }})

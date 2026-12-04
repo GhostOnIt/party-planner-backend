@@ -1,4 +1,6 @@
 <x-mail::message>
+@include('emails.partials.event-cover')
+
 # Invitation à collaborer
 
 **{{ $inviter->name }}** vous invite à collaborer sur l'événement **"{{ $event->title }}"**.
@@ -24,12 +26,12 @@ Vous pourrez accéder à l'événement selon les permissions associées à votre
 Voir l'invitation
 </x-mail::button>
 
-**Si vous n'avez pas encore de compte** sur {{ config('app.name') }}, vous pouvez en créer un. 
+**Si vous n'avez pas encore de compte** sur {{ config('mail.brand_name', 'Party Planner') }}, vous pouvez en créer un.
 
 Si vous ne connaissez pas {{ $inviter->name }} ou n'avez pas sollicité cette invitation, vous pouvez ignorer cet email.
 
 Cordialement,<br>
-L'équipe {{ config('app.name') }}
+L'équipe {{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur :

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Support\EventCoverImage;
 use App\Enums\EventStatus;
 use App\Models\Event;
 use App\Models\Guest;
@@ -52,6 +53,7 @@ class EventStatusChangeMail extends Mailable
             with: [
                 'guest' => $this->guest,
                 'event' => $this->event,
+                'eventCoverEmbedded' => EventCoverImage::forEvent($this->event),
                 'status' => $this->status,
                 'invitationUrl' => $this->guest->invitation?->public_url,
             ],

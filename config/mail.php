@@ -2,6 +2,8 @@
 
 return [
 
+    'brand_name' => 'Party Planner',
+
     /*
     |--------------------------------------------------------------------------
     | Default Mailer
@@ -118,7 +120,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'name' => env('MAIL_FROM_NAME', 'Party Planner'),
     ],
 
 ];

@@ -48,7 +48,7 @@ class ResetPasswordNotification extends Notification implements ShouldQueue
             ->action('Réinitialiser mon mot de passe', $resetUrl)
             ->line('Ce lien de réinitialisation expirera dans ' . config('auth.passwords.users.expire', 60) . ' minutes.')
             ->line('Si vous n\'avez pas demandé de réinitialisation de mot de passe, aucune action n\'est requise.')
-            ->salutation('Cordialement, L\'équipe ' . config('app.name'));
+            ->salutation('Cordialement, L\'équipe ' . config('mail.brand_name', 'Party Planner'));
     }
 
     /**

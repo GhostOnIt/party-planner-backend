@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Support\EventCoverImage;
 use App\Models\EventCreationInvitation;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -37,6 +38,7 @@ class EventCreatedForYouPendingMail extends Mailable implements ShouldQueue
             with: [
                 'invitation' => $this->invitation,
                 'event' => $this->invitation->event,
+                'eventCoverEmbedded' => EventCoverImage::forEvent($this->invitation->event),
                 'admin' => $this->invitation->admin,
                 'claimUrl' => $claimUrl,
             ],

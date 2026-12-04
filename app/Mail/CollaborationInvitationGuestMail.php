@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Support\EventCoverImage;
 use App\Models\CollaborationInvitation;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -46,6 +47,7 @@ class CollaborationInvitationGuestMail extends Mailable implements ShouldQueue
             with: [
                 'invitation' => $this->invitation,
                 'event' => $this->invitation->event,
+                'eventCoverEmbedded' => EventCoverImage::forEvent($this->invitation->event),
                 'inviter' => $this->invitation->event->user,
                 'roleLabel' => $this->invitation->getRoleLabel(),
                 'inviteUrl' => $inviteUrl,

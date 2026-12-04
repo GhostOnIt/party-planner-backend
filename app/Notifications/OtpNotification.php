@@ -33,7 +33,7 @@ class OtpNotification extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $appName = config('app.name', 'Party Planner');
+        $appName = config('mail.brand_name', 'Party Planner');
         $typeLabel = $this->getTypeLabel();
         $subject = $this->getSubject();
 
@@ -79,7 +79,7 @@ class OtpNotification extends Notification
      */
     protected function getSubject(): string
     {
-        $appName = config('app.name', 'Party Planner');
+        $appName = config('mail.brand_name', 'Party Planner');
 
         return match ($this->otp->type) {
             Otp::TYPE_REGISTRATION => "{$appName} - Vérifiez votre compte",

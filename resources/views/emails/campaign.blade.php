@@ -8,5 +8,5 @@ Accéder à la plateforme
 </x-mail::button>
 
 Merci,<br>
-{{ config('app.name') }}
+{{ config('mail.brand_name', 'Party Planner') }}
 </x-mail::message>

@@ -1,4 +1,6 @@
 <x-mail::message>
+@include('emails.partials.event-cover')
+
 # Partagez vos photos !
 
 Bonjour **{{ $guest->name }}**,
@@ -30,7 +32,7 @@ Vous pourrez :
 - Télécharger les photos que vous souhaitez
 
 Merci pour votre contribution !<br>
-{{ config('app.name') }}
+{{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 Si vous ne parvenez pas à cliquer sur le bouton, copiez et collez l'URL suivante dans votre navigateur : [{{ $uploadUrl }}]({{ $uploadUrl }})

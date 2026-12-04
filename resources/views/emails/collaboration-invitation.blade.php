@@ -1,4 +1,6 @@
 <x-mail::message>
+@include('emails.partials.event-cover')
+
 # Invitation à collaborer
 
 Bonjour {{ $invitee->name }},
@@ -29,7 +31,7 @@ Voir l'invitation
 Si vous ne connaissez pas {{ $inviter->name }} ou n'avez pas sollicité cette invitation, vous pouvez ignorer cet email.
 
 Cordialement,<br>
-L'équipe {{ config('app.name') }}
+L'équipe {{ config('mail.brand_name', 'Party Planner') }}
 
 <x-mail::subcopy>
 Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur :
