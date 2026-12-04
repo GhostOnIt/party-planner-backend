@@ -1,4 +1,6 @@
 <x-mail::message>
+@include('emails.partials.event-cover')
+
 # Rappel : Votre réponse est attendue
 
 Bonjour **{{ $guest->name }}**,

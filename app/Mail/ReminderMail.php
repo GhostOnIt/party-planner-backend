@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Support\EventCoverImage;
 use App\Models\Guest;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -43,6 +44,7 @@ class ReminderMail extends Mailable
             with: [
                 'guest' => $this->guest,
                 'event' => $this->guest->event,
+                'eventCoverEmbedded' => EventCoverImage::forEvent($this->guest->event),
                 'invitation' => $this->guest->invitation,
                 'invitationUrl' => $this->guest->invitation?->public_url,
             ],
