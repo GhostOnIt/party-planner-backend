@@ -35,6 +35,43 @@ class StorageHelper
     }
 
     /**
+     * Authorize reads of event photos without making the S3 bucket public.
+     * Sign at serialization time; keep canonical URLs in the database.
+     */
+    public static function photoReadUrl(?string $url): ?string
+    {
+        if (!$url) {
+            return $url;
+        }
+
+        // S3 validates GetObject keys even when only constructing a URL.
+        $probe = '__photo_url_base__';
+        $base = parse_url(self::url($probe));
+        $source = parse_url($url);
+        if (!$base || !$source || empty($base['host']) || empty($source['host'])
+            || !in_array($source['scheme'] ?? '', ['http', 'https'], true)
+            || strcasecmp($base['host'], $source['host']) !== 0
+            || ($base['port'] ?? null) !== ($source['port'] ?? null)) {
+            return $url;
+        }
+
+        // The base path includes the bucket when S3 uses path-style URLs.
+        $prefix = substr($base['path'] ?? '', 0, -strlen($probe));
+        $path = $source['path'] ?? '';
+        if (!str_starts_with($path, $prefix)) {
+            return $url;
+        }
+
+        $key = rawurldecode(substr($path, strlen($prefix)));
+        if (!preg_match('#^events/[^/]+/photos/[^/].*#', $key)
+            || preg_match('#(^|/)\.{1,2}(/|$)#', $key)) {
+            return $url;
+        }
+
+        return self::disk()->temporaryUrl($key, now()->addHour());
+    }
+
+    /**
      * Convert a stored URL back to the S3 key.
      * Handles CDN URLs, S3 URLs and legacy /storage/ paths (extracts key for delete ops).
      */

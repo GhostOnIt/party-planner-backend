@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\StorageHelper;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +11,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Photo extends Model
 {
     use HasFactory, HasUuids;
+
+    public function getUrlAttribute(?string $value): ?string
+    {
+        return StorageHelper::photoReadUrl($value);
+    }
+
+    public function getThumbnailUrlAttribute(?string $value): ?string
+    {
+        return StorageHelper::photoReadUrl($value);
+    }
 
     /**
      * The attributes that are mass assignable.
