@@ -40,8 +40,16 @@ class StorageHelper
      */
     public static function photoReadUrl(?string $url): ?string
     {
+        $key = self::photoPath($url);
+
+        return $key ? self::disk()->temporaryUrl($key, now()->addHour()) : $url;
+    }
+
+    /** Resolve only event-photo keys belonging to the configured storage. */
+    public static function photoPath(?string $url): ?string
+    {
         if (!$url) {
-            return $url;
+            return null;
         }
 
         // S3 validates GetObject keys even when only constructing a URL.
@@ -52,23 +60,23 @@ class StorageHelper
             || !in_array($source['scheme'] ?? '', ['http', 'https'], true)
             || strcasecmp($base['host'], $source['host']) !== 0
             || ($base['port'] ?? null) !== ($source['port'] ?? null)) {
-            return $url;
+            return null;
         }
 
         // The base path includes the bucket when S3 uses path-style URLs.
         $prefix = substr($base['path'] ?? '', 0, -strlen($probe));
         $path = $source['path'] ?? '';
         if (!str_starts_with($path, $prefix)) {
-            return $url;
+            return null;
         }
 
         $key = rawurldecode(substr($path, strlen($prefix)));
         if (!preg_match('#^events/[^/]+/photos/[^/].*#', $key)
             || preg_match('#(^|/)\.{1,2}(/|$)#', $key)) {
-            return $url;
+            return null;
         }
 
-        return self::disk()->temporaryUrl($key, now()->addHour());
+        return $key;
     }
 
     /**

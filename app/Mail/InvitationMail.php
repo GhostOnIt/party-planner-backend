@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Support\EventCoverImage;
 use App\Models\Guest;
 use App\Models\Invitation;
 use Illuminate\Bus\Queueable;
@@ -109,6 +110,7 @@ class InvitationMail extends Mailable
                 'invitationUrl' => $this->invitation->public_url,
                 'checkInUrl' => $checkInUrl,
                 'checkInQrEmbedded' => $checkInQrEmbedded,
+                'eventCoverEmbedded' => EventCoverImage::forEvent($this->guest->event),
                 'customMessage' => $this->invitation->custom_message,
             ],
         );
