@@ -47,6 +47,10 @@ class Otp extends Model
      */
     public const MAX_ATTEMPTS = 5;
 
+    public const CODE_LENGTH = 6;
+    public const CODE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    public const CODE_PATTERN = '/^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]{6}$/';
+
     /**
      * OTP expiration time in minutes
      */

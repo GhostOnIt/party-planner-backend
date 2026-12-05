@@ -42,6 +42,7 @@ class OtpNotification extends Notification
             ->greeting('Bonjour !')
             ->line("Voici votre code de {$typeLabel} :")
             ->line("**{$this->otp->code}**")
+            ->line('Saisissez les 6 caractères du code (lettres et chiffres).')
             ->line("Ce code expire dans " . Otp::EXPIRATION_MINUTES . " minutes.")
             ->line("Si vous n'avez pas demandé ce code, ignorez cet email.")
             ->salutation("Cordialement, L'équipe {$appName}");

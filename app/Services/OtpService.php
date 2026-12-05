@@ -40,7 +40,6 @@ class OtpService
 
         Log::info('OTP generated', [
             'otp_id' => $otp->id,
-            'otp' => $otp->code,
             'identifier' => $this->maskIdentifier($identifier),
             'type' => $type,
             'channel' => $channel,
@@ -129,7 +128,7 @@ class OtpService
         }
 
         // Verify the code
-        if ($otp->code !== $code) {
+        if (!hash_equals($otp->code, $code)) {
             $otp->incrementAttempts();
 
             $remainingAttempts = Otp::MAX_ATTEMPTS - $otp->attempts;
@@ -322,15 +321,23 @@ class OtpService
             config('staging.otp_allowed_emails', [])
         );
 
-        return in_array(strtolower(trim($identifier)), $allowedEmails, true) ? '1111' : null;
+        return in_array(strtolower(trim($identifier)), $allowedEmails, true) ? 'TEST01' : null;
     }
 
     /**
-     * Generate a random 4-digit OTP code.
+     * Generate six uppercase letters/digits, with at least one of each.
      */
     protected function generateCode(): string
     {
-        return str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+        $alphabet = Otp::CODE_ALPHABET;
+        do {
+            $code = '';
+            for ($i = 0; $i < Otp::CODE_LENGTH; $i++) {
+                $code .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+            }
+        } while (!preg_match('/[A-Z]/', $code) || !preg_match('/[0-9]/', $code));
+
+        return $code;
     }
 
     /**
