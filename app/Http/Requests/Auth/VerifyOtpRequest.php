@@ -25,7 +25,7 @@ class VerifyOtpRequest extends FormRequest
     {
         return [
             'identifier' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'size:4', 'regex:/^[0-9]+$/'],
+            'code' => ['required', 'string', 'size:' . Otp::CODE_LENGTH, 'regex:' . Otp::CODE_PATTERN],
             'type' => ['required', 'string', Rule::in(Otp::getTypes())],
             'remember_me' => ['sometimes', 'boolean'],
         ];
@@ -39,8 +39,8 @@ class VerifyOtpRequest extends FormRequest
         return [
             'identifier.required' => 'L\'email ou le numéro de téléphone est requis.',
             'code.required' => 'Le code de vérification est requis.',
-            'code.size' => 'Le code doit contenir exactement 4 chiffres.',
-            'code.regex' => 'Le code ne doit contenir que des chiffres.',
+            'code.size' => 'Le code doit contenir exactement 6 caractères.',
+            'code.regex' => 'Le code doit contenir des lettres majuscules (A–Z) et des chiffres (0–9).',
             'type.required' => 'Le type d\'OTP est requis.',
             'type.in' => 'Le type d\'OTP est invalide.',
         ];
@@ -53,6 +53,9 @@ class VerifyOtpRequest extends FormRequest
     {
         // Normalize identifier
         $identifier = $this->identifier ?? '';
+        if (!is_string($identifier)) {
+            return;
+        }
 
         // If it looks like a phone number, normalize it
         if (preg_match('/^[\d\s\-+()]+$/', $identifier)) {
@@ -72,9 +75,9 @@ class VerifyOtpRequest extends FormRequest
             $this->merge(['identifier' => strtolower($identifier)]);
         }
 
-        // Remove any spaces from code
-        if ($this->code) {
-            $this->merge(['code' => preg_replace('/\s/', '', $this->code)]);
+        // Accept lowercase typing and spaces from copying an email.
+        if (is_string($this->input('code'))) {
+            $this->merge(['code' => strtoupper(preg_replace('/\s/', '', $this->input('code')))]);
         }
     }
 }
