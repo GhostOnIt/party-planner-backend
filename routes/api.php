@@ -49,18 +49,18 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function () {
     // Guest routes
     Route::middleware('guest')->group(function () {
-        Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:5,1');
+        Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:5,1,registration:');
         Route::post('/login', [AuthenticatedSessionController::class, 'store']);
-        Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->middleware('throttle:3,1');
-        Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:5,1');
+        Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->middleware('throttle:3,1,password-email:');
+        Route::post('/reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:5,1,password-reset:');
     });
 
     // OTP routes (public)
     Route::prefix('otp')->group(function () {
-        Route::post('/send', [OtpController::class, 'send'])->middleware('throttle:5,1');
-        Route::post('/verify', [OtpController::class, 'verify'])->middleware('throttle:10,1');
-        Route::post('/resend', [OtpController::class, 'resend'])->middleware('throttle:3,1');
-        Route::post('/reset-password', [OtpController::class, 'resetPassword'])->middleware('throttle:5,1');
+        Route::post('/send', [OtpController::class, 'send'])->middleware('throttle:5,1,otp-send:');
+        Route::post('/verify', [OtpController::class, 'verify'])->middleware('throttle:10,1,otp-verify:');
+        Route::post('/resend', [OtpController::class, 'resend'])->middleware('throttle:3,1,otp-resend:');
+        Route::post('/reset-password', [OtpController::class, 'resetPassword'])->middleware('throttle:5,1,otp-password-reset:');
     });
 
     // Refresh access token using refresh token cookie (no auth:sanctum middleware)
@@ -89,7 +89,7 @@ Route::middleware('auth:sanctum')->get('/invitations/pending-count', [Collaborat
 
 // Public invitation endpoints
 Route::get('/invitations/{token}', [InvitationController::class, 'show'])->name('invitations.show');
-Route::post('/invitations/{token}/respond', [InvitationController::class, 'respond'])->middleware('throttle:20,1');
+Route::post('/invitations/{token}/respond', [InvitationController::class, 'respond'])->middleware('throttle:20,1,public-rsvp:');
 
 // Public event details (limited)
 Route::get('/events/{event}/public', [EventController::class, 'publicShow']);
