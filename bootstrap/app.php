@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(\App\Http\Middleware\RailwayIngress::class);
         // Middleware global pour collecter les métriques Prometheus
         $middleware->append(\App\Http\Middleware\CollectPrometheusMetrics::class);
         
