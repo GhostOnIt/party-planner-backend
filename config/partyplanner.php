@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'trust_railway_edge' => (bool) env('TRUST_RAILWAY_EDGE', false),
 
     /*
     |--------------------------------------------------------------------------
