@@ -47,12 +47,6 @@ try {
         $process = new Symfony\Component\Process\Process($command, null, $pgEnv);
         $process->setTimeout(180); $process->run();
         if (!$process->isSuccessful()) {
-            $message = $process->getErrorOutput();
-            foreach (['password', 'username', 'host', 'database'] as $field) {
-                $value = (string) config('database.connections.pgsql.'.$field);
-                if ($value !== '') $message = str_replace($value, '[redacted]', $message);
-            }
-            fwrite(STDERR, substr($message, 0, 500));
             throw new RuntimeException('Restore verification command failed: '.$command[0]);
         }
         return trim($process->getOutput());
