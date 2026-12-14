@@ -44,6 +44,8 @@ RUN apk add --no-cache \
     oniguruma \
     libxml2 \
     postgresql-libs \
+    postgresql18-client \
+    gzip \
     libzip \
     # Dépendances de build (seront supprimées après)
     && apk add --no-cache --virtual .build-deps \
@@ -79,7 +81,9 @@ RUN apk add --no-cache \
     # Nettoyer les caches PECL
     && rm -rf /tmp/pear \
     # Nettoyer les caches APK
-    && rm -rf /var/cache/apk/*
+    && rm -rf /var/cache/apk/* \
+    && pg_dump --version \
+    && pg_restore --version
 
 # Créer un utilisateur non-root pour la sécurité
 RUN addgroup -g 1000 jeffrey && \

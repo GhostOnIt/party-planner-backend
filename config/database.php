@@ -97,7 +97,7 @@ return [
             'search_path' => 'public',
             'sslmode' => 'prefer',
             'dump' => [
-                'pg_dump_path' => env('PG_DUMP_PATH', 'pg_dump'),
+                'dump_binary_path' => env('PG_DUMP_BINARY_PATH', '/usr/bin'),
             ],
         ],
 
